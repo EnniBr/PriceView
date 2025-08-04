@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/x-icon" href="pv_alt1.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel='stylesheet' href='//cdnjs.cloudflare.com/ajax/libs/font-awesome/4.2.0/css/font-awesome.min.css' type='text/css'>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Abel&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alatsi&display=swap" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Allerta&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0"></script>    
+
+    
+    <title>PriceView</title>
+</head>
+<body>
+  <div class="page gradient-1">
+    <div class="inicio">
+        <img id="pv" src="pv_oficial.png" alt="PV">
+        <nav>
+            <ul>
+                <li id="home"><a href="index.html">HOME</a></li>
+                <li id="qs"><a href="quemsomos/quemsomos.php">QUEM SOMOS</a></li>
+                <li id="sup"><a href="PHPMailer/suporte.php">SUPORTE</a></li>
+                <li id="mais"><a href="login/login.php">LOGIN</a></li>
+            </ul>
+            <ul class="mobile-list">
+                <li id="home"><a href="index.html"><i class="fa fa-home"></a></i></li>
+                <li id="qs"><a href="quemsomos/quemsomos.php"><i class="fa fa-users"></a></i></li>
+                <li id="sup"><a href="PHPMailer/suporte.php"><i class="fa fa-question-circle-o"></a></i></li>
+                <li id="mais"><a href="login/login.php"><i class="fa fa-user"></a></i></li>
+            </ul>
+        </nav>
+        <h1>PRICEVIEW</h1>
+        <div class="wrapper">
+          <div class="typing-demo">
+            De olho por você
+        </div>
+        </div>
+        <span>Selecione os produtos e acompanharemos o seu preço.<br>Encontre o melhor preço aqui.<br><br><br>Comece sua procura:</span>
+        <input type="text" class="icon" placeholder="Digite seu produto...">
+        <div id="search2"><img src="search 2.svg" id="lupa" alt="lupa"></div>
+    </div>
+</div>
+<div class="page gradient-2">
+    <div class="slider">
+        <div class="slides">
+            <div class="slide active">
+                <img src="img1.png" alt="Imagem 1">
+            </div>
+            <div class="slide">
+                <img src="img2.png" alt="Imagem 2">
+            </div>
+            <div class="slide">
+                <img src="img3.png" alt="Imagem 3">
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="prev" onclick="changeSlide(-1)">&#10094;</button>
+            <button class="next" onclick="changeSlide(1)">&#10095;</button>
+        </div>
+
+        <div class="dots">
+            <input type="radio" name="slider" id="dot1" checked onclick="currentSlide(0)">
+            <input type="radio" name="slider" id="dot2" onclick="currentSlide(1)">
+            <input type="radio" name="slider" id="dot3" onclick="currentSlide(2)">
+            <label for="dot1"></label>
+            <label for="dot2"></label>
+            <label for="dot3"></label>
+        </div>
+    </div>
+</div>
+
+<div class="page gradient-1">
+    <img class="cat_image" src="categories.png">
+    <h2 class="cat_title">EXPLORE DIVERSAS CATEGORIAS</h2>
+    <span class="cat_text">No PriceView, você encontra todo o tipo de produto eletrônico, como componentes, periféricos, consoles, entre outros.</span>
+</div>
+
+<div class="page gradient-2">
+  <div class="produtos">
+    <!-- <p>Categorias</p> -->
+
+    <h2>Produtos em Destaque</h2>
+    <div class="carousel-container">
+      <button class="arrow left" onclick="rolarCarrossel(-1)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="currentColor" class="bi bi-chevron-compact-left" viewBox="0 0 16 16">
+              <path fill-rule="evenodd" d="M9.224 1.553a.5.5 0 0 1 .223.67L6.56 8l2.888 5.776a.5.5 0 1 1-.894.448l-3-6a.5.5 0 0 1 .67-.223"/>
+          </svg>
+      </button>
+    <div class="carousel" id="carrossel-produtos"></div>
+    <button class="arrow right" onclick="rolarCarrossel(1)">
+      <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="currentColor" class="bi bi-chevron-compact-right" viewBox="0 0 16 16">
+          <path fill-rule="evenodd" d="M6.776 1.553a.5.5 0 0 1 .671.223l3 6a.5.5 0 0 1 0 .448l-3 6a.5.5 0 1 1-.894-.448L9.44 8 6.553 2.224a.5.5 0 0 1 .223-.671"/>
+      </svg>
+    </button>
+    </div>
+  </div>
+</div>
+
+<div class="page gradient-1">
+    <img class="app_image" src="pricell.png">
+    <h2 class="app_title">NOSSO APLICATIVO</h2>
+    <span class="app_text">Baixe o aplicativo e tenha todas as informações sobre os seus produtos favoritos na palma da mão.</span>
+    <a  class="btn appload" href="app/app-debug.apk" download="PriceView">Baixe agora mesmo</a>
+</div>
+
+
+<!-- <div class="page gradient-2">
+  
+</div> -->
+<div class="new-foot">
+  <p class="foot_paragraph">O PriceView é um espaço de ajuda ao cliente online, não é uma loja e não vende produtos ou serviços para seus usuários. Seu uso é GRATUITO, fique atento à data de atualização de cada oferta, pois todos os preços estão sujeitos à disponibilidade de estoque e duração da oferta. Alterações de preço podem ocorrer a qualquer momento, sem prévio aviso. Em função disso, você concorda que as informações das lojas são as que devem ser validadas para sua decisão de compra, não responsabilizando o PriceView por eventuais divergências ou problemas com a compra.</p>
+  <p class="foot_warn">Copyright 2024 - 2025 PriceView - Direitos Reservados ao TCC de Infonet PRICEVIEW</p>
+</div>
+
+
+<script src="script.js"></script>
+
+<script src="slider.js"></script>
+<div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+  </script>
+</body>
+</html>

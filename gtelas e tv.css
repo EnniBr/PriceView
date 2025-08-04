@@ -1,0 +1,18 @@
+/* 1200 e + = telas maiores, tvs */
+
+    h1 {
+      color: darkorchid;
+    }
+
+    #v1{
+      height: 100%;
+      top: 10%;
+      left: 40%;
+    }
+    
+    #v2{
+      height: 130%;
+      top: -28%;
+      left: -1%;
+    }
+ 

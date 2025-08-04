@@ -1,0 +1,1107 @@
+/* Estilos gerais do carrossel */
+.carousel-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 13%; /* Garante que o carrossel ocupe 60% da largura da tela */
+    margin: 20px auto; /* Mantém espaçamento ao redor */
+    padding: 0;
+}
+
+.carousel {
+    display: flex;
+    gap: 20px;
+    overflow-x: scroll;
+    padding: 0;
+    width: 100%;
+    background-color: transparent;
+    font-family: 'Alatsi', sans-serif;
+    scroll-behavior: smooth;
+}
+
+
+.arrow {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 10;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #FFFFFF;
+    width: 64px;
+    height: 64px;
+}
+
+.arrow.left {
+    left: -80px; /* Move a seta esquerda para fora do container */
+}
+
+.arrow.right {
+    right: -80px; /* Move a seta direita para fora do container */
+}
+
+.arrow svg {
+    width: 100%; /* Faz o SVG ocupar todo o botão */
+    height: 100%;
+    fill: white; /* Garante que o ícone fique branco */
+}
+
+/* Adiciona um efeito ao passar o mouse nas setas */
+.arrow:hover svg {
+    fill: #8A2BE2; /* Altera a cor das setas para roxo ao passar o mouse */
+}
+
+/* Ajuste para remover transbordo e barra de rolagem */
+.carousel::-webkit-scrollbar {
+    display: none; /* Oculta a barra de rolagem */
+}
+
+.carousel {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+    
+    /* Cada cartão de produto */
+    .product-card {
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      text-align: center;
+      width: 200px; /* Define a largura do cartão */
+      flex-shrink: 0;
+      -webkit-box-shadow: 0px 0px 9px 1px rgba(255,255,255,1);
+      -moz-box-shadow: 0px 0px 9px 1px rgba(255,255,255,1);
+      box-shadow: 0px 0px 9px 1px rgba(255,255,255,1);
+    }
+
+    /* Estilos para a imagem do produto */
+    .product-image-container {
+      background-color: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      width: 180px;
+      height: 180px; /* Define a altura do container da imagem */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto;
+    }
+
+    .product-image-container img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain; /* Redimensiona as imagens para caber no container sem cortar */
+    }
+
+    #categoria {
+      font-size: 0.8rem;
+      color: #696969;
+      margin: 2px 0; /* Ajuste a margem aqui */
+    }
+
+    #preco_velho {
+      font-size: 0.8rem;
+      margin: 2px 0; /* Ajuste a margem aqui */
+    }
+
+    #preco_jovem {
+      font-size: 1.2rem;
+      margin: 2px 0; /* Ajuste a margem aqui */
+    }
+
+    /* Informações do produto */
+    .product-info {
+      display: flex;
+      flex-direction: column; /* Alinha os elementos em coluna */
+      justify-content: center; /* Centraliza verticalmente */
+      align-items: center; /* Centraliza horizontalmente */
+    }
+
+
+    .produtos h2 {
+        position: relative; /* Mantém o título no fluxo normal */
+        font-family: 'ISOCTEUR', sans-serif;
+        font-weight: 400;
+        font-size: 2rem;
+        color: #FFFFFF;
+        margin-left: 25%; /* Alinha o título à esquerda com uma margem */
+        margin-top: -50px; /* Adiciona espaçamento superior */
+        text-align: left; /* Garante que o texto fique alinhado à esquerda */
+    }
+
+    .product-info h3 {
+      margin: 10px 0; /* Ajuste a margem aqui */
+      font-size: 1rem;
+      line-height: 1.2em; /* Altura da linha */
+      height: 2.4em; /* 2 linhas, cada uma com 1.2em de altura */
+      overflow: hidden; /* Esconde o excesso de texto */
+      display: -webkit-box;
+      -webkit-line-clamp: 2; /* Limita a exibição a 2 linhas */
+      -webkit-box-orient: vertical;
+      text-overflow: ellipsis; /* Adiciona as reticências */
+      white-space: normal; /* Permite quebra de linha */
+      font-weight: 500;
+      text-align: center; /* Centraliza o texto */
+    }
+
+    .product-info p {
+      margin: 2px 0; /* Reduz a margem entre os parágrafos */
+      text-align: center; /* Centraliza o texto */
+    }
+    
+    .product-info button {
+      position: relative;
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #5a1ea1;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 5px;
+      font-family: 'Allerta', sans-serif;
+      font-size: 14px;
+      transition: background-color 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+      font-weight: 500;
+      box-shadow: 0px 0px 9px 1px rgba(255, 255, 255, 1);
+      border: none;
+      z-index: 10; /* Garante que o botão fique sobre outros elementos */
+      -webkit-box-shadow: 0px 0px 9px 1px rgba(90, 30, 161, 1);
+      -moz-box-shadow: 0px 0px 9px 1px rgba(90, 30, 161, 1);
+      box-shadow: 0px 0px 9px 1px rgba(90, 30, 161, 1);
+      margin-top: 10px; /* Adiciona margem acima do botão */
+      cursor: pointer; /* Altera o cursor para mão com dedo */
+    }
+
+    .product-info button:hover {
+      background-color: #ffffff;
+      color: #5a1ea1;
+      box-shadow: none;
+      font-weight: 600;
+    }
+
+/* Estilo base para dispositivos maiores */
+body {  
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Evita rolagem lateral */
+}
+
+.page {
+    min-height: 100vh; /* A página ocupa 100% da altura da tela */
+    background-size: cover; /* Preenche a tela */
+    margin: 0; /* Remove margens indesejadas */
+    padding: 0; /* Remove preenchimentos indesejados */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.gradient-1 {
+    background: linear-gradient(135deg, #2e003e, #000000, #000000, #2e003e);
+    height: 100vh; /* Ocupa 100% da altura da tela */
+    backdrop-filter: blur(8px);
+    min-height: calc(100vh - 100px); /* Ajusta conforme a necessidade */
+}
+
+.gradient-2 {
+    background: linear-gradient(-135deg, #2e003e, #000000, #000000, #2e003e);
+    backdrop-filter: blur(8px);
+    min-height: calc(100vh - 100px); /* Ajusta conforme a necessidade */
+}
+
+
+#pv{
+    position: absolute;
+    width: 10%;
+    left: 3%;
+    top: 0;
+}
+
+.hleft{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;    
+    height: 120vh;
+    background-color: #18094f;
+    
+}
+
+.hright{
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;    
+    height: 120vh;
+    background: linear-gradient(135deg, #2e003e, #000000, #000000, #2e003e);
+}
+
+nav {
+    background-color: transparent;
+    position: absolute;
+    right: 5%; /* Alinha a barra de navegação à direita com um pouco de margem */
+    top: 5%; /* Ajuste conforme necessário */
+}
+
+/* Estilo inicial da nav */
+nav ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: row; /* Alinhar itens horizontalmente */
+    gap: 25px; /* Espaço entre os itens */
+  }
+  
+  nav ul li {
+    display: inline-block;
+    padding: 10px 20px;
+    position: relative; /* Necessário para a linha */
+    font-size: 18px;
+    color: black;
+    cursor: pointer;
+    transition: color 0.4s ease; /* Transição para a cor */
+  }
+  
+  /* Estilo ao passar o mouse */
+  nav ul li:hover {
+    color: #8A2BE2; /* Muda a cor para roxo */
+  }
+  
+  /* Linha animada sob a palavra */
+  nav ul li::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background-color: #8A2BE2; /* Cor da linha roxa */
+    left: 0;
+    bottom: -5px; /* Espaçamento da linha em relação ao texto */
+    transition: width 0.4s ease; /* Animação de aumento da linha */
+  }
+  
+  /* Aumenta a linha quando o mouse está sobre o item */
+  nav ul li:hover::after {
+    width: 100%; /* A linha se estende por todo o item */
+  }
+
+nav a {
+    text-decoration: none;
+    color: #FFFFFF;
+    font-family: 'ISOCTEUR', sans-serif;
+    font-weight: 400;
+    font-size: 1.5rem; /* Usar rem para escalabilidade */
+}
+
+nav a:hover{
+    color: #8A2BE2;
+}
+
+.mobile-list{
+    display: none;
+}
+
+h1 {
+    position: absolute;
+    left: 5%;
+    top: 15%;
+    font-family: 'ISOCTEUR', sans-serif;
+    font-weight: 500;
+    font-size: 5.5rem;
+    color: #FFFFFF;
+}
+
+.inicio h2 {
+    position: absolute;
+    left: 5.5%;
+    top: 37%;
+    font-family: 'ISOCTEUR', sans-serif;
+    font-weight: 400;
+    font-size: 2rem;
+    color: #FFFFFF;
+}
+
+/* Faz o texto ficar escrevendo */
+.wrapper {
+    height: 100vh;
+    /*This part is important for centering*/
+    display: grid;
+    place-items: center;
+  }
+  
+  .typing-demo {
+    width: 21ch;
+    display: inline-block; /* Permite que o tamanho da largura se ajuste ao conteúdo */
+    animation: typing 2s steps(21), blink .5s step-end infinite alternate;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 3px solid;
+    position: absolute;
+    left: 5.5%;
+    /*top: 37%;*/
+    font-family: 'ISOCTEUR', sans-serif;
+    font-weight: 400;
+    font-size: 2rem;
+    color: #FFFFFF;
+    margin-top:10px;
+  }
+  
+  @keyframes typing {
+    from {
+      width: 0
+    }
+  }
+      
+  @keyframes blink {
+    50% {
+      border-color: transparent
+    }
+  }
+
+span {
+    position: absolute;
+    left: 5.5%;
+    top: 60%;
+    font-family: 'Abel', sans-serif;
+    font-size: 2rem;
+    letter-spacing: -0.04em;
+    color: #FFFFFF;
+    text-align: justify;
+    font-size: 1.3rem;
+}
+
+input::placeholder {
+    color: #FFFFFF;
+    font-family: 'Abel', sans-serif;
+    font-size: 1rem;
+}
+
+#ic{
+    position: absolute;
+    width: 10%;
+  }
+
+input[type=text] {
+    box-sizing: border-box;
+    position: absolute;
+    width: 80%;
+    max-width: 400px;
+    height: 30px;
+    left: 5%;
+    top: 85%;
+    border: 1px solid #FFFFFF;
+    border-radius: 52px;
+    background-color: transparent;
+    font-size: 1rem;
+    color: #FFFFFF;
+    font-family: 'Abel', sans-serif;
+    font-size: 1.2rem;
+}
+
+.bi-person-circle{
+    position: relative;
+    color: #FFFFFF;
+    left: 92%;
+    top: 4%;
+
+
+}
+
+#search2 {
+    position: absolute;
+    width: 30%;
+    left: 65%;
+    top: 10%;
+    transform: translateX(-50%);
+    filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));
+    z-index: 100%;
+}
+
+#lupa{
+    width: 140%;
+}
+
+#form-group{
+    display: flex;
+    align-items: center;
+}
+
+/* SLIDER */
+body {
+    font-family: Arial, sans-serif;
+}
+
+.slider {
+    position: relative;
+    max-width: 1000px;
+    margin: auto;
+    overflow: hidden;
+}
+
+.slides {
+    display: flex;
+    transition: fade 1s ease;
+
+}
+
+.slide {
+    min-width: 100%;
+}
+
+.slide img {
+    width: 100%;
+}
+
+.navigation {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+}
+
+.prev, .next {
+    background-color: rgba(255, 255, 255, 0.7);
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.dots {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.dots input {
+    display: none;
+}
+
+.dots label {
+    height: 12px;
+    width: 12px;
+    margin: 0 5px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.dots input:checked + label {
+    background-color: #2e003e;
+}
+
+.slider p{
+    position: absolute;
+    font-family: 'ISOCTEUR', sans-serif;
+    font-weight: 400;
+    font-size: 2rem;
+    color: #FFFFFF;
+}
+
+.cat_title{
+    position: absolute;
+    left: 50%;
+    top: 20%;
+    font-weight: 500;
+    font-size: 4rem;
+    font-family: "Abel", sans-serif;
+    color: #FFFFFF;
+}
+
+.cat_text{
+    position: absolute;
+    left: 50%;
+    top: 60%;
+    margin-right: 10%;
+    font-weight: 500;
+    font-size: 1.5rem;
+    font-family: "Abel", sans-serif;
+    color: #FFFFFF;
+}
+
+
+.cat_image{
+    position: absolute;
+    width: 25%;    
+    left: 8%;
+}
+
+
+
+.app_title{
+    position: absolute;
+    left: 8%;
+    top: 20%;
+    font-weight: 500;
+    font-size: 4rem;
+    font-family: "Abel", sans-serif;
+    color: #FFFFFF;
+}
+
+.app_text{
+    position: absolute;
+    left: 8%;
+    top: 50%;
+    margin-right: 50%;
+    font-weight: 500;
+    font-size: 2rem;
+    font-family: "Abel", sans-serif;
+    color: #FFFFFF;
+}
+
+
+.app_image{
+    position: absolute;
+    width: 45%;    
+    left: 55%;
+}
+
+.appload{
+    text-decoration: none;
+    position: absolute;
+    left: 8%;
+    top: 70%;
+}
+
+/* QUEM SOMOS */
+.aboutus_title{
+    margin-top: 4%;
+    font-family: 'Abel', sans-serif;
+    font-weight: 500;
+    font-size: 5rem;
+    color: #FFFFFF;
+    position: absolute;
+    margin-left: 45%;
+}
+
+.aboutus_text{
+    font-family: 'Abel', sans-serif;
+    font-weight: 500;
+    font-size: 1.8rem;
+    color: #FFFFFF;
+    position: absolute; 
+    margin-right: 5%;  
+    margin-left: 45%;
+    opacity: 0.8;
+}
+
+.aboutus_pv{
+    /* shine_pv */
+    position: absolute;
+    left: 0px;
+    top: -18%;
+    width: 50%;
+
+}
+
+.aboutus_value{
+    font-family: 'Abel', sans-serif;
+    font-weight: 500;
+    font-size: 3rem;
+    color: #FFFFFF;
+    position: absolute;
+    top: 0;
+}
+
+.aboutus_best{
+    font-family: 'Abel', sans-serif;
+    font-weight: 500;
+    font-size: 2rem;
+    color: #FFFFFF; 
+    position: absolute;
+    top: 15%;
+    margin-right: 70%;
+    opacity: 0.8;
+}
+
+.value_title{
+    font-family: 'Abel', sans-serif;
+    font-weight: 500;
+    font-size: 2rem;
+    color: #FFFFFF; 
+    margin-left: 5%;
+    margin-top: 5%;
+}
+
+.value_text{
+    font-family: 'Alatsi';
+    font-style: normal;
+    font-size: 1rem;
+    line-height: 23px;
+    color: #FFFFFF;
+    text-align: justify;
+    margin-left: 0;
+    margin-right: 5%;
+}
+
+.rect{
+width: 30%;
+height: 20%;
+background-color: #473E53;
+border-radius: 20px;
+opacity: 0.5;
+}
+
+.one{
+    position: absolute;
+    top: 1%;
+    left: 33%;
+}
+
+.two{
+    position: absolute;
+    top: 1%;
+    left: 65%;
+}
+
+.three{
+    position: absolute;
+    top: 23%;
+    left: 33%;
+}
+
+.four{
+    position: absolute;
+    top: 23%;
+    left: 65%;
+}
+
+.aboutus_goals{
+    font-family: 'Abel', sans-serif;
+    font-weight: 500;
+    font-size: 3rem;
+    color: #FFFFFF;
+    position: absolute;
+    top: 40%;
+}
+
+.square{
+width: 22%;
+height: 34%;
+background-color: #473E53;
+border-radius: 20px;
+}
+
+.sone{
+    position: absolute;
+    left: 4%;
+    top: 60%;
+}
+
+.stwo{
+    position: absolute;
+    left:28%;
+    top: 60%;
+}
+
+.sthree{
+    position: absolute;
+    left: 52%;
+    top: 60%;
+}
+
+.sfour{
+    position: absolute;
+    left: 76%;
+    top: 60%;
+}
+
+.goal_img{
+    margin-top: 7%;
+    margin-left: 32%;
+}
+
+.goal_text{
+    font-family: 'Alatsi';
+    font-size: 1rem;
+    line-height: 23px;
+    color: #FFFFFF;
+    text-align: justify;
+    margin-left: 0;
+    margin-right: 5%;
+    opacity: 0.5;
+}
+
+.container{
+    width: 22%;
+    height: 50%;
+    background: #2C1257;
+    border-radius: 41px;
+}
+
+.cone{
+    position: absolute;
+    top: 5%;
+    left: 40%;
+}
+
+.ctwo{
+    position: absolute;
+    top: 5%;
+    left: 72%;  
+}
+
+.cfour{
+    position: absolute;
+    top: 2%;
+    left: 40%;
+}
+
+.cfive{
+    position: absolute;
+    top: 2%;
+    left: 72%; 
+}
+
+.aboutus_stores{
+    font-family: 'Abel', sans-serif;
+    font-weight: 500;
+    font-size: 3rem;
+    color: #FFFFFF;
+    position: absolute;
+    top: 2%;
+    left: 35%;
+}
+
+.stores{
+    width: 18%;
+}
+
+.ali{
+    position: absolute;
+    left: 5%;
+    top: 25%;
+}
+
+.amazon{
+    position: absolute;
+    left: 29%;
+    top: 25%; 
+}
+
+.americanas{
+    position: absolute;
+    left: 53%;
+    top: 25%; 
+}
+
+.cb{
+    position: absolute;
+    right: 5%;
+    top: 25%; 
+}
+
+.dell{
+    position: absolute;
+    left: 5%;
+    top: 45%;
+}
+
+.kabum{
+    position: absolute;
+    left: 29%;
+    top: 45%; 
+}
+
+.magalu{
+    position: absolute;
+    left: 53%;
+    top: 45%; 
+}
+
+.mlivre{
+    position: absolute;
+    right: 5%;
+    top: 45%; 
+}
+
+.pichau{
+    position: absolute;
+    left: 29%;
+    top: 65%; 
+}
+
+.terabyte{
+    position: absolute;
+    left: 53%;
+    top: 65%; 
+}
+
+
+/* SUPORTE */
+
+.form-support{
+    position: absolute;
+    top: 20%;
+    left: 20%;
+}
+
+.support_inputs{
+/* Rectangle 26 */
+box-sizing: border-box;
+width: 474px;
+height: 68px;
+border: 1px solid #FFFFFF;
+border-radius: 50px;
+background-color: transparent;
+}
+
+
+.support_textarea{
+    /* Rectangle 28 */
+    width: 60%;
+    box-sizing: border-box;
+    background-color: transparent;
+    border: 1px solid #FFFFFF;
+    border-radius: 50px;
+
+}
+   /* Rectangle 26 */
+
+
+/* SUPORTE_POS */
+.support_title{
+    margin-top: 10%;
+    font-family: 'Abel', sans-serif;
+    font-weight: 500;
+    font-size: 5rem;
+    color: #FFFFFF;
+}
+
+.support_span{
+    font-family: 'Abel', sans-serif;
+    font-size: 2rem;
+    letter-spacing: -0.04em;
+    color: #FFFFFF;
+    text-align: justify;
+    margin-right: 50%;
+    margin-top: 5%;
+}
+
+.envelope{
+    position: absolute;
+    left: 62%;
+    top: 32%;
+}
+
+.btn{  
+    border-radius: 4px;
+    height: 44px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    -webkit-transition : all 200ms linear;
+    transition: all 200ms linear;
+    padding: 0 30px;
+    letter-spacing: 1px;
+    display: -webkit-inline-flex;
+    display: -ms-inline-flexbox;
+    display: inline-flex;
+    -webkit-align-items: center;
+    -moz-align-items: center;
+    -ms-align-items: center;
+    align-items: center;
+    -webkit-justify-content: center;
+    -moz-justify-content: center;
+    -ms-justify-content: center;
+    justify-content: center;
+    -ms-flex-pack: center;
+    text-align: center;
+    border: none;
+    background-color: #5D2994;
+    color: #F5F5F5;
+    box-shadow: 0 8px 24px 0 #5D2994 ;
+  }
+  .btn:active,
+  .btn:focus{  
+    background-color: #5D2994;
+    color: #F5F5F5;
+    box-shadow: 0 8px 24px 0 #5D2994;
+  }
+  .btn:hover{  
+    background-color: #F5F5F5;
+    color: #5D2994;
+    box-shadow: 0 8px 24px 0 #F5F5F5;
+  }
+
+  .go_home{
+    position: absolute;
+    top: 95%;
+    left: 6%;
+  }
+
+/*VITRINE*/
+.profile_icon{
+    position: absolute;
+    width: 1%;
+}
+
+.search-container {
+  position: absolute;
+  top: 20%;
+  left: 10%;
+  width: 100%;
+}
+
+.search-container input{
+    width: 100%;
+    max-width: 800px;
+    padding: 20px 20px;
+    box-sizing: border-box;
+    border: solid 1px #FFFFFF;
+    border-radius: 50px;
+    background-color: transparent;
+    color: #FFFFFF;
+    font-family: 'Abel';
+    font-size: 1.8rem;
+    position: absolute;
+    left: 10%;
+}
+
+.search-container input::placeholder{
+    font-size: 1.8rem;
+    opacity: 0.5;
+}
+
+.search-button {
+  position: absolute;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  left: 65.5%;
+}
+
+.search-button i {
+  font-size: 31px;
+  color: white;
+}
+
+
+/* RODAPÉ */
+.new-foot {
+    position: relative; /* Mantém o rodapé dentro do fluxo da página */
+    height: 20vh; /* O rodapé ocupa menos de um terço da altura da tela */
+    background-color: #000000; /* Fundo preto */
+    color: #FFFFFF; /* Texto branco */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    text-align: justify;
+}
+
+.new-foot p {
+    margin: 10px 5%;
+    font-family: 'Alatsi', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.foot_paragraph {
+    font-weight: 400;
+}
+
+.foot_warn {
+    font-weight: 500;
+    margin-top: 20px;
+    text-align: center;
+}
+
+/* Media Queries */
+@media (max-width: 1200px) {
+    h1 {
+        font-size: 6rem;
+    }
+
+    h2 {
+        font-size: 2.5rem;
+    }
+
+    span {
+        font-size: 1.3rem;
+    }
+
+    input[type=text] {
+        width: 90%;
+        left: 5%;
+    }
+
+    nav a {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 5rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    span {
+        font-size: 1.5rem;
+    }
+
+    input[type=text] {
+        width: 100%;
+        left: 0;
+        top: 75%;
+    }
+
+    nav {
+        right: 2%; /* Menos margem direita em telas menores */
+        top: 2%; /* Ajusta a posição superior */
+    }
+
+    nav ul {
+        flex-direction: column; /* Alinha verticalmente em telas menores */
+        align-items: flex-end; /* Alinha itens no final do contêiner */
+        gap: 10px; /* Reduz o espaço entre os itens */
+    }
+
+    nav a {
+        font-size: 1.2rem;
+    }
+}
+
+@media only screen and (max-width: 800px){
+    nav ul{
+      display: none;  
+    }
+
+    .mobile-list{
+        background-color:#2C1257;
+        display: block;
+        color: whitesmoke;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        justify-content: space-around;
+        align-items: center;
+        width: 100%;
+        padding: 8px;
+        z-index: 100;
+        display: flex;
+        flex-direction: row;
+    }
+
+
+    .mobile-list i{
+     font-size: 30px;
+    }
+}
+
+@font-face {
+    font-family: 'ISOCTEUR';
+    src: url("ISOCTEUR.woff2") format("woff2"),
+         url("ISOCTEUR.woff") format("woff"),
+         url("ISOCTEUR.ttf") format("truetype");
+}

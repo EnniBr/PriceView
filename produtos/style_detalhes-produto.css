@@ -1,0 +1,781 @@
+/* Alternativamente, você pode usar */
+.hidden {
+  opacity: 0; /* Torna o elemento invisível, mas ainda ocupa espaço */
+  pointer-events: none; /* Desativa interações com o elemento */
+  display: none !important;
+}
+
+
+/* Estilos padrão para telas grandes */
+body {  
+  margin: 0;
+  overflow-x: hidden;
+  background: linear-gradient(135deg, #2e003e, #000000, #000000, #2e003e);
+  min-height: 100vh; /* Garante que o fundo ocupe pelo menos 100% da altura da tela */
+  /* padding-bottom: 50px; Adiciona um espaço extra no final */
+  }
+
+  /* .page {
+      height: 800px; Altura de cada "página" 
+      background-size: 100% 800px; Repetição do fundo em cada página 
+  }
+
+  .gradient-1 {
+      background: linear-gradient(135deg, #2e003e, #000000, #000000, #2e003e);
+  }
+
+
+  .gradient-2 {
+      background: linear-gradient(-135deg, #2e003e, #000000, #000000, #2e003e);
+      backdrop-filter: blur(8px);
+  } */
+
+  #pv{
+    position: absolute;
+    width: 10%;
+    left: 3%;
+    top: 0;
+}
+
+
+nav {
+    background-color: transparent;
+    position: absolute;
+    right: 5%; /* Alinha a barra de navegação à direita com um pouco de margem */
+    top: 5%; /* Ajuste conforme necessário */
+}
+
+/* Estilo inicial da nav */
+nav ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: row; /* Alinhar itens horizontalmente */
+    gap: 25px; /* Espaço entre os itens */
+  }
+  
+  nav ul li {
+    display: inline-block;
+    padding: 10px 20px;
+    position: relative; /* Necessário para a linha */
+    font-size: 18px;
+    color: black;
+    cursor: pointer;
+    transition: color 0.4s ease; /* Transição para a cor */
+  }
+  
+  /* Estilo ao passar o mouse */
+  nav ul li:hover {
+    color: #8A2BE2; /* Muda a cor para roxo */
+  }
+  
+  /* Linha animada sob a palavra */
+  nav ul li::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background-color: #8A2BE2; /* Cor da linha roxa */
+    left: 0;
+    bottom: -5px; /* Espaçamento da linha em relação ao texto */
+    transition: width 0.4s ease; /* Animação de aumento da linha */
+  }
+  
+  /* Aumenta a linha quando o mouse está sobre o item */
+  nav ul li:hover::after {
+    width: 100%; /* A linha se estende por todo o item */
+  }
+
+nav a {
+    text-decoration: none;
+    color: #FFFFFF;
+    font-family: 'ISOCTEUR', sans-serif;
+    font-weight: 400;
+    font-size: 1.5rem; /* Usar rem para escalabilidade */
+}
+
+nav a:hover{
+    color: #8A2BE2;
+}
+
+.mobile-list{
+    display: none;
+}
+  
+.mobile-list{
+    display: none;
+}
+
+  /* Titulo / Nome do prod */
+  .product-name{
+    color: #FFFFFF;
+    font-family: 'Alatsi', sans-serif;
+    margin-top: 10%;
+    margin-left: 11%;
+    pointer-events: none;
+    font-size: 22px;
+  }
+
+  #caminho{
+    color: #FFFFFF;
+    font-family: 'Alatsi', sans-serif;
+    margin-top: 1%;
+    margin-left: 11%;
+    font-size: 11px;
+    pointer-events: none;
+  }
+
+  .image-gallery {
+    display: flex;
+    flex-direction: row;
+    /*margin-left: 10%;*/
+    margin-top: 1%;
+    width: 60%; /* 60% da largura para a galeria de imagens */
+  }
+
+  .main-image {
+      position: relative;
+  width: 80%;
+  height: 500px; /* Altura fixa para manter o quadrado */
+  background-color: #FFFFFF; /* Fundo branco */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden; /* Para garantir que a imagem não ultrapasse o quadrado */
+  border-radius: 23px;
+  -webkit-box-shadow: 0px 0px 30px 2px rgba(255,255,255,1);
+  -moz-box-shadow: 0px 0px 30px 2px rgba(255,255,255,1);
+  box-shadow: 0px 0px 30px 2  px rgba(255,255,255,1);
+}
+
+  .main-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* A imagem será redimensionada para caber no quadrado */
+  }
+
+.favorite-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 50%;
+    z-index: 10;
+    transition: transform 0.3s ease, opacity 0.3s ease; /* Suaviza as mudanças */
+}
+
+.favorite-btn svg {
+    width: 24px; /* Tamanho ajustável */
+    height: 24px;
+}
+  
+  .favorite-btn.active svg {
+    fill: red; /* Cor do coração preenchido */
+  }
+  
+  .favorite-btn:hover {
+    transform: scale(1.2); /* Efeito ao passar o mouse */
+  }
+  
+  button.favorite-button svg {
+    transition: fill 0.3s ease-in-out;
+}
+
+button.favorite-button.active svg {
+    fill: red; /* Altere para a cor desejada para indicar ativo */
+}
+
+  .thumbnail {
+    width: 50px;  /* Largura do quadrado para a miniatura */
+    height: 50px; /* Altura fixa para o quadrado da miniatura */
+    background-color: #FFFFFF; /* Fundo branco */
+    border-radius: 9px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Garante que a imagem não ultrapasse o quadrado */
+    margin: 20px;
+    cursor: pointer;
+    transition:  0.3s;
+    -webkit-box-shadow: 0px 0px 9px 1px rgba(255,255,255,1);
+    -moz-box-shadow: 0px 0px 9px 1px rgba(255,255,255,1);
+    box-shadow: 0px 0px 9px 1px rgba(255,255,255,1);
+  }
+
+  .thumbnail img {
+      max-width: 80%;
+      max-height: 80%;
+      width: auto; /* Define a largura automática */
+      height: auto; /* Define a altura automática */
+  }
+
+  .thumbnail:hover {
+    -webkit-box-shadow: 0px 0px 9px 1px rgb(158, 157, 157,1);
+    -moz-box-shadow: 0px 0px 9px 1px rgba(158, 157, 157,1);
+    box-shadow: 0px 0px 9px 1px rgba(158, 157, 157,1);
+  }
+
+  .recent-price{color: #FFFFFF;}
+
+  .company-box img {
+      max-width: 85%;
+      max-height:85%;
+      object-fit: contain;
+      border-radius: 9px;
+  }
+
+  .product-container {
+    display: flex;
+    flex-direction: row; /* Alinha horizontalmente */
+    justify-content: space-between; /* Espaço entre os elementos */
+    align-items: flex-start; /* Alinha os elementos ao topo */
+    margin-left: 10%;
+}
+
+  .product-details {
+      display: flex;  /* Alinha os itens horizontalmente */
+      flex-direction: column;
+      justify-content: flex-start; /* Alinha os itens à esquerda */
+      align-items: flex-start; /* Alinha verticalmente no topo */
+      gap: 20px; /* Espaço entre os itens */
+      margin-top: 10px; /* Um pouco de margem superior para afastar do topo */
+      width: 35%; /* 35% da largura para os detalhes do produto */
+      margin-left:30px;
+  }
+
+  .elementos1{
+    display: flex;  /* Alinha os itens horizontalmente */
+      justify-content: flex-start; /* Alinha os itens à esquerda */
+      align-items: flex-start; /* Alinha verticalmente no topo */
+      gap: 20px; /* Espaço entre os itens */
+      margin-top: 10px; /* Um pouco de margem superior para afastar do topo */
+      margin-left: 35px;
+  }
+  
+  .empresa-container {
+    display: flex; /* Alinha as caixas lado a lado */
+    align-items: center; /* Alinha verticalmente no centro */
+    margin-bottom: 20px; /* Espaço entre as empresas */
+}
+
+  .company-box {
+      width: 250px; /* Ajuste a largura conforme necessário */
+      height: 150px; /* Ajuste a altura para manter a proporção */
+      background-color: #ffffff;
+      border-radius: 9px;
+      margin-left: -10vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      box-shadow: 0px 0px 24.5px 3px rgba(255, 255, 255, 1);
+      margin-bottom: 20px;
+  }
+  
+  .company-shop {
+      display: flex;
+      flex-direction: column; /* Se quiser que o botão e o preço fiquem em linha, mude para 'row' */
+      justify-content:left; /* Alinha ao centro verticalmente */
+      align-items: flex-start; /* Alinha os itens à esquerda */
+      gap: 10px; /* Espaço entre o botão e o preço */
+      margin-top: 50px;
+      margin-left: 15px;
+  }
+    
+    .shop-button {
+      display: inline-block;
+      padding: 8px 10px;
+      background-color: #ffffff;
+      color: rgb(0, 0, 0);
+      text-decoration: none;
+      border-radius: 5px;
+      font-family: 'Abel', sans-serif;
+      font-size: 14px;
+      transition: background-color 0.3s;
+      font-family: 'Allerta', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+      font-weight: 500;
+      -webkit-box-shadow: 0px 0px 9px 1px rgba(255,255,255,1);
+    -moz-box-shadow: 0px 0px 9px 1px rgba(255,255,255,1);
+    box-shadow: 0px 0px 9px 1px rgba(255,255,255,1);
+    }
+
+    .shop-button svg {
+      margin-left: 2px; /* Ajuste conforme necessário */
+      vertical-align:top; /* Alinha o ícone verticalmente ao centro com o texto */
+  }
+
+    #viewMoreBtn svg {
+      margin-left: 2px; /* Ajuste conforme necessário */
+      vertical-align:top; /* Alinha o ícone verticalmente ao centro com o texto */
+  }
+    
+    .shop-button:hover {
+      background-color: #5a1ea1;
+      color: #ffffff;
+      -webkit-box-shadow: 0px 0px 9px 1px rgba(90, 30, 161,1);
+    -moz-box-shadow: 0px 0px 9px 1px rgba(90, 30, 161,1);
+    box-shadow: 0px 0px 9px 1px rgba(90, 30, 161,1);
+    }
+    
+    .recent-price {
+      font-family: 'Allerta', sans-serif;
+      font-size: 22px;
+      color: #FFFFFF;
+      margin-left: 0%; /* Mantém a margem para alinhar com o botão */
+    }
+
+#product-chart {
+  display: block;
+  margin: 0 auto;  /* Centraliza o gráfico */
+  width: 300px;  /* Ajuste conforme necessário */
+  height: 200px; /* Ajuste conforme necessário */
+  background-color: rgba(255, 255, 255, 0.856); /* Fundo preto */
+  border-radius: 10px; /* Bordas arredondadas */
+  padding: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Sombra para destacar o gráfico */
+  position: relative;  /* Permite manipular a posição */
+  top: 0;  /* Ajuste a distância do gráfico em relação ao botão */
+}
+
+  .tooltip {
+    color: #FFFFFF; /* Cor do texto da tooltip */
+    background-color: rgba(0, 0, 0, 0.7); /* Fundo da tooltip */
+    border-radius: 4px;
+    padding: 5px;
+  }
+  
+  /* Fazendo o Gráfico */
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  #myModal {
+    display: none; /* Ocultado por padrão */
+    position: fixed; /* Fica sobre a tela */
+    z-index: 1000; /* Acima de outros elementos */
+    left: 0;
+    top: 0;
+    width: 100%; /* Largura total */
+    height: 100%; /* Altura total */
+    overflow: auto; /* Habilita scroll se necessário */
+    background-color: rgba(0, 0, 0, 0.8); /* Fundo escuro com opacidade */
+    backdrop-filter: blur(5px); /* Efeito de desfoque no fundo */
+  }
+  
+  .modal-content {
+    background-color: #000000; /* Fundo preto */
+    color: #FFFFFF; /* Texto branco */
+    padding: 20px;
+    border: 1px solid #888;
+    width: 70%; /* Largura expandida */
+    max-width: 80%; /* Tamanho máximo do modal */
+    border-radius: 10px;
+  }
+
+  /* Botão "Mostrar Mais" */
+#viewMoreBtn {
+  display: block;
+  margin: 20px auto;
+  padding: 10px 20px;
+  background-color: #ffffff;
+  color: rgb(0, 0, 0);
+  text-decoration: none;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: 'Allerta', sans-serif;
+  transition: background-color 0.3s;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  -webkit-box-shadow: 0px 0px 9px 1px rgba(255,255,255,1);
+  -moz-box-shadow: 0px 0px 9px 1px rgba(255,255,255,1);
+  box-shadow: 0px 0px 9px 1px rgba(255,255,255,1);
+  text-transform: uppercase;
+}
+
+#viewMoreBtn:hover {
+  background-color: #5a1ea1;
+      color: #ffffff;
+      -webkit-box-shadow: 0px 0px 9px 1px rgba(90, 30, 161,1);
+    -moz-box-shadow: 0px 0px 9px 1px rgba(90, 30, 161,1);
+    box-shadow: 0px 0px 9px 1px rgba(90, 30, 161,1);
+}
+
+/* Estilo para o Modal */
+.modal {
+  display: none; /* Oculto por padrão */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8); /* Fundo escuro com opacidade */
+  backdrop-filter: blur(5px); /* Efeito de desfoque no fundo */
+  z-index: 1000;
+  overflow: auto;
+}
+
+.modal-content {
+  background-color: #000000;
+  margin: 10% auto;
+  padding: 20px;
+  width: 80%;
+  max-width: 800px;
+  border-radius: 10px;
+}
+
+.close {
+  color: #000;
+  float: right;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+  color: #5a1ea1;
+  cursor: pointer;
+}
+/*   
+  canvas {
+    width: 100% !important;
+    height: auto !important;
+  } */
+  
+  /* SESSION PARA AS INFORMAÇÔES */
+
+  .price-chart-text h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+  
+  .price-chart-text p {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+@media only screen and (max-width: 800px){
+    .desktop{
+      display: none;  
+    }
+
+    .mobile-list{
+        background-color:#ffffff;
+        display: block;
+        color: whitesmoke;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        justify-content: space-around;
+        align-items: center;
+        width: 100%;
+        padding: 10px;
+        z-index: 100;
+        display: flex;
+        flex-direction: row;
+    }
+
+
+    .mobile-list i{
+     font-size: 30px;
+    }
+}
+ 
+/* RODAPÉ */
+.new-foot {
+  position: relative; /* Mantém o rodapé dentro do fluxo da página */
+  height: 20vh; /* O rodapé ocupa menos de um terço da altura da tela */
+  background-color: #000000; /* Fundo preto */
+  color: #FFFFFF; /* Texto branco */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  text-align: justify;
+}
+
+.new-foot p {
+  margin: 10px 5%;
+  font-family: 'Alatsi', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.foot_paragraph {
+  font-weight: 400;
+}
+
+.foot_warn {
+  font-weight: 500;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.price-chart-section {
+    display: flex;
+    
+    justify-content: flex-start;
+    align-items: stretch; /* Esticar os elementos */
+    margin-top: 20px;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.content-container {
+    display: flex; /* Lado a lado */
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px; /* Espaço entre a descrição */
+}
+
+.price-chart-text {
+    width: 100%;
+    font-family: 'Allerta', sans-serif;
+    color: #333;
+}
+
+.price-chart-container {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.descricao-detalhada {
+    width: 100%; /* Ocupar toda a largura */
+    margin-top: 5px; /* Espaço entre o gráfico/texto e a descrição */
+    padding: 15px;
+    font-family: 'Arial', sans-serif;
+    color: #333;
+    box-shadow: none; /* Remove a sombra */
+    background: none; /* Remove o fundo */
+    border: none; /* Remove bordas */
+}
+
+.grafico-explicacao {
+    display: flex;
+    flex-direction: column; /* Alinha texto e gráfico verticalmente */
+    width: 100%; /* Ajusta a largura para ocupar menos espaço */
+    margin-top: 30px;
+    align-items: center;
+}
+
+.descricao-detalhada h2 {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #5a1ea1;
+}
+
+.descricao-detalhada .secao-descricao {
+    margin-bottom: 20px;
+}
+
+.descricao-detalhada .titulo-secao {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #444;
+}
+
+.descricao-detalhada .corpo-secao {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #555;
+}
+
+
+
+.titulo-descricao {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #5a1ea1;
+}
+
+.secao-descricao {
+    margin-bottom: 20px;
+}
+
+.titulo-secao {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #444;
+}
+
+.corpo-secao {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #555;
+}
+
+.tabela-especificacoes {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-family: 'Arial', sans-serif;
+    color: #333;
+}
+
+.tabela-especificacoes th,
+.tabela-especificacoes td {
+    padding: 10px;
+    text-align: left;
+    border: 1px solid #ccc;
+}
+
+.tabela-especificacoes th {
+    background-color: #5a1ea1;
+    color: #fff;
+    font-weight: bold;
+}
+
+.tabela-especificacoes tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+
+  @font-face {
+    font-family: 'ISOCTEUR';
+    src: url("ISOCTEUR.woff2") format("woff2"),
+         url("ISOCTEUR.woff") format("woff"),
+         url("ISOCTEUR.ttf") format("truetype");
+}
+
+/* DAQUI PARA BAIXO É PARA SER RESPONSIVO */
+@media (max-width: 1200px) {
+  /* Para monitores grandes e laptops */
+  .main-image{
+    background-color: #ffffff;
+  }
+
+  .main-image {
+    width: 90%;
+    height: 60vh; /* Altura fixa para manter o quadrado */
+  }
+
+  .product-name{
+    margin-top: 13%;
+    font-size: 20px;
+  }
+
+  .company-box {
+    margin-left: -5vh;
+    max-width: 60%;
+    max-height:60%;
+}
+}
+
+@media (max-width: 992px) {
+  /* Para tablets e laptops menores */
+  .main-image{
+    background-color: #ffffff;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Para tablets */
+  .main-image{
+    background-color: #ffffff;
+  }
+}
+
+@media (max-width: 576px) {
+  /* Para celulares */
+  .product-name {
+      font-size: 18px;
+  }
+  .image-gallery {
+      width: 100%;
+      margin: 0 auto;
+  }
+  .main-image {
+      height: 250px;
+  }
+  .thumbnail {
+      width: 40px;
+      height: 40px;
+  }
+  .product-details {
+      width: 100%;
+      margin-left: 0;
+      padding: 0;
+  }
+  .company-box {
+      width: 150px;
+      height: 100px;
+  }
+  .recent-price {
+      font-size: 16px;
+  }
+}
+
+@media (min-width: 1600px) {
+  /* Para telas maiores como TVs e monitores grandes */
+  .main-image {
+    width: 90%;
+    height: 60vh; /* Altura fixa para manter o quadrado */
+  }
+
+  #currentImage{
+    width: 100%;
+  }
+
+  .product-name{
+    font-size: 28px;
+  }
+
+  #caminho{
+    font-size: 15px;
+  }
+
+  .company-box{
+    width: 320px;
+    height: 200px;
+  }
+
+  .company-shop{
+    margin-top: 90px;
+    margin-left: 17px;
+  }
+
+  .product-details{
+    margin-left: 30px;
+    margin-top: 17px;
+  }
+
+  .shop-button{
+    padding: 12px 15px;
+    font-size: 16px;
+  }
+
+  .recent-price{
+    font-size: 27px;
+  }
+
+  .main-image{
+    background-color: #FFFFFF;
+  }
+
+  .thumbnail{
+    width: 6vh;  /* Largura do quadrado para a miniatura */
+    height: 6vh; /* Altura fixa para o quadrado da miniatura */
+  }
+
+  .company-box {
+    margin-left: -5vh;
+}
+
+}
